@@ -4,7 +4,7 @@ var path = require('path');
 var hbs = require('hbs');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-
+var cors = require('cors');
 // Connect to MongoDB
 require('./app_api/models/db');
 
@@ -43,7 +43,7 @@ app.use('/travel', travelRouter);
 app.use('/users', usersRouter);
 
 // REST API Routes - Module Five
-app.use('/api', apiRouter);
+app.use('/api', cors({ origin: 'http://localhost:4200' }), apiRouter);
 
 // Catch 404 and forward to error handler
 app.use(function(req, res, next) {

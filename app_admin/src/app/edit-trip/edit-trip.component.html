@@ -1,0 +1,98 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Edit Trip</h2>
+
+  @if (editForm) {
+
+    <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label">Trip Code</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="code">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Trip Name</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Length of Stay</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="length">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Start Date</label>
+        <input
+          type="date"
+          class="form-control"
+          formControlName="start">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Resort</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="resort">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Price Per Person</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="perPerson">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Image Name</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="image">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea
+          class="form-control"
+          formControlName="description"
+          rows="4">
+        </textarea>
+      </div>
+
+      @if (submitted && editForm.invalid) {
+        <div class="alert alert-danger">
+          Please complete all required fields.
+        </div>
+      }
+
+      @if (errorMessage) {
+        <div class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button type="submit" class="btn btn-primary">
+        Update Trip
+      </button>
+
+      <a routerLink="/" class="btn btn-secondary ms-2">
+        Cancel
+      </a>
+
+    </form>
+
+  }
+
+</div>

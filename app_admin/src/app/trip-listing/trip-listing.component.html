@@ -1,0 +1,17 @@
+<h2 class="my-4">Travlr Getaways - Trip Listing</h2>
+<a class="btn btn-primary mb-3" routerLink="/add-trip">
+  Add Trip
+</a>
+<div class="row g-3">
+
+  @for (trip of trips; track trip.code) {
+
+    <div class="col-md-4">
+      <app-trip-card [trip]="trip"></app-trip-card>
+    </div>
+
+  } @empty {
+    <p>No trips available.</p>
+  }
+
+</div>
