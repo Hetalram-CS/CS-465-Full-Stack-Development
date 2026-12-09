@@ -1,13 +1,23 @@
 <h2 class="my-4">Travlr Getaways - Trip Listing</h2>
-<a class="btn btn-primary mb-3" routerLink="/add-trip">
-  Add Trip
-</a>
+@if (auth.isLoggedIn()) {
+  <a class="btn btn-primary mb-3" routerLink="/add-trip">Add Trip</a>
+}
+@if (deleteError) {
+  <p class="alert alert-danger" role="alert">{{ deleteError }}</p>
+}
 <div class="row g-3">
 
   @for (trip of trips; track trip.code) {
 
     <div class="col-md-4">
-      <app-trip-card [trip]="trip"></app-trip-card>
+      <app-trip-card [trip]="trip">
+        @if (auth.isLoggedIn()) {
+          <button class="btn btn-outline-danger mt-2" type="button"
+                  [disabled]="deletingTripCode !== null" (click)="deleteTrip(trip)">
+            {{ deletingTripCode === trip.code ? 'Deleting…' : 'Delete Trip' }}
+          </button>
+        }
+      </app-trip-card>
     </div>
 
   } @empty {

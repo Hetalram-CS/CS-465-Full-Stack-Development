@@ -5,9 +5,10 @@ import {
 } from '@angular/core';
 
 import { BrowserModule } from '@angular/platform-browser';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms';
 
+import { authInterceptor } from './services/auth.interceptor';
 import { AppRoutingModule } from './app-routing.module';
 import { App } from './app.component';
 import { TripListing } from './trip-listing/trip-listing.component';
@@ -23,7 +24,7 @@ import { EditTrip } from './edit-trip/edit-trip.component';
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([authInterceptor])),
   ],
 
   bootstrap: [App],

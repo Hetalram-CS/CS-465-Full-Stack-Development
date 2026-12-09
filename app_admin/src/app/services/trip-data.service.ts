@@ -29,6 +29,10 @@ export class TripDataService {
     );
   }
 
+  public deleteTrip(tripCode: string): Observable<unknown> {
+    return this.http.delete(this.apiBaseUrl + '/trips/' + encodeURIComponent(tripCode));
+  }
+
   // PUT - Update an existing trip
   public updateTrip(tripCode: string, trip: Trip): Observable<Trip> {
     return this.http.put<Trip>(

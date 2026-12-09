@@ -3,6 +3,11 @@
     <a class="navbar-brand" routerLink="/">
       Travlr Getaways Admin
     </a>
+    @if (auth.isLoggedIn()) {
+      <button class="btn btn-outline-light" type="button" (click)="logout()">Logout</button>
+    } @else {
+      <a class="btn btn-outline-light" routerLink="/login">Login</a>
+    }
   </div>
 </nav>
 

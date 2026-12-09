@@ -1,22 +1,26 @@
-// Import Express
 const express = require('express');
+const { expressjwt } = require('express-jwt');
 
-// Create API router
+const tripsController = require('../controllers/trips');
+const authentication = require('../controllers/authentication');
+
 const router = express.Router();
 
-// Import Trips controller
-const tripsController = require('../controllers/trips');
+const requireAuth = expressjwt({
+  secret: process.env.JWT_SECRET,
+  algorithms: ['HS256']
+});
 
-// GET all trips and POST a new trip
+router.post('/register', authentication.register);
+router.post('/login', authentication.login);
+
 router.route('/trips')
   .get(tripsController.tripsList)
-  .post(tripsController.tripsAddTrip);
+  .post(requireAuth, tripsController.tripsAddTrip);
 
-// GET, PUT and DELETE individual trip by code
 router.route('/trips/:tripCode')
   .get(tripsController.tripsFindByCode)
-  .put(tripsController.tripsUpdateTrip)
-  .delete(tripsController.tripsDeleteTrip);
+  .put(requireAuth, tripsController.tripsUpdateTrip)
+  .delete(requireAuth, tripsController.tripsDeleteTrip);
 
-// Export router
 module.exports = router;

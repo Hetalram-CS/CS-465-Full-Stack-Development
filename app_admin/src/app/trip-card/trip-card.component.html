@@ -26,11 +26,12 @@
 
     <p class="card-text" [innerHTML]="trip.description"></p>
 
-    <a
-      class="btn btn-primary mt-2"
-      [routerLink]="['/edit-trip', trip.code]">
-      Edit Trip
-    </a>
+    @if (auth.isLoggedIn()) {
+      <a class="btn btn-primary mt-2" [routerLink]="['/edit-trip', trip.code]">
+        Edit Trip
+      </a>
+    }
+    <ng-content></ng-content>
 
   </div>
 
